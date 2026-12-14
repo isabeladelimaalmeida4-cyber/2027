@@ -237,7 +237,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;j
   </div>
   <div class="acts">
     <label class="act main" for="photo" tabindex="0"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.6-2.2A1.5 1.5 0 0 1 9.8 4h4.4a1.5 1.5 0 0 1 1.2.8L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg></i>Foto do prato</label>
-    <button class="act" id="bdesc" type="button"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.8 1.7 1.7.8-1.7.8L19 20l-.8-1.7-1.7-.8 1.7-.8z"/></svg></i>Descrever com IA</button>
+    <button class="act" id="bdesc" type="button"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.8 1.7 1.7.8-1.7.8L19 20l-.8-1.7-1.7-.8 1.7-.8z"/></svg></i>Descrever refeição</button>
     <button class="act" id="bman" type="button"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>Digitar calorias</button>
   </div>
   <input type="file" id="photo" accept="image/*" class="hide">
@@ -550,7 +550,7 @@ function renderHoje(){
   $('#hstats').innerHTML=[['Meta do dia',k.target,'transparent'],['Consumido',eat,'#fff'],[over?'Acima':'Faltam',Math.abs(left),over?'#ffd23f':'rgba(255,255,255,.3)'],...(burned()?[['Queimado em treinos',burned(),'#34d399']]:[])].map(([t,v,c])=>`<div class="pill"><span><i style="background:${c};border:2px solid #fff"></i>${t}</span><b>${fmt(v)} <small>kcal</small></b></div>`).join('');
   $('#meals').innerHTML=d.meals.length?d.meals.map(m=>{const [col,ic]=TIPCOL[m.tipo]||['#ff6b4a',IC.almoco];return `<div class="meal">${m.thumb&&m.thumb.startsWith('data:image/')?`<img src="${esc(m.thumb)}" alt="">`:`<span class="ph" style="background:${col}">${ic}</span>`}
     <div class="t"><small>${esc(m.tipo)} · ${hm(m.t)}</small><b>${esc(m.name)}</b></div><span class="k">${fmt(m.kcal)} <small>kcal</small></span>
-    <button type="button" data-del="${esc(m.id)}" aria-label="Apagar refeição">${IC.trash}</button></div>`}).join(''):`<div class="empty"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="var(--soft)"/><circle cx="50" cy="50" r="26" fill="none" stroke="var(--coral)" stroke-width="4" stroke-dasharray="6 7"/><path d="M42 50h16M50 42v16" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/></svg>Nada por aqui ainda.<br>Tire uma foto do seu prato e a IA calcula as calorias.</div>`;
+    <button type="button" data-del="${esc(m.id)}" aria-label="Apagar refeição">${IC.trash}</button></div>`}).join(''):`<div class="empty"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="var(--soft)"/><circle cx="50" cy="50" r="26" fill="none" stroke="var(--coral)" stroke-width="4" stroke-dasharray="6 7"/><path d="M42 50h16M50 42v16" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/></svg>Nada por aqui ainda.<br>Descreva o prato e o app calcula as calorias.</div>`;
   const sum=f=>d.meals.reduce((a,m)=>a+(+m[f]||0),0);
   $('#macros').innerHTML=[['Proteína','p',k.prot,'#ff5a6e'],['Carboidrato','c',k.carb,'#ffb547'],['Gordura','f',k.fat,'#8b5cf6']].map(([t,f,g,col])=>{const v=sum(f);return `<div><svg viewBox="0 0 220 220">${ringSvg({r:88,w:26,track:'var(--soft)',pct:v/g,stroke:col,center:`<text x="110" y="124" text-anchor="middle" font-family="Outfit,sans-serif" font-size="40" font-weight="800" style="fill:var(--ink)">${Math.min(999,Math.round(v/g*100))}%</text>`})}</svg><b>${t}</b><small>${fmt(v)} de ${fmt(g)} g</small></div>`}).join('');
   const ks=last7();
@@ -558,7 +558,7 @@ function renderHoje(){
   const mx=Math.max(k.target*1.15,...vals);
   $('#days').innerHTML=ks.map((x,i)=>{const v=vals[i];const dt=new Date(x+'T12:00');return `<div class="${x===dkey()?'today':''}"><i class="${v>k.target?'over':v?'has':''}" style="height:${Math.max(4,v/mx*100)}%">${v?`<em>${v>=1000?(v/1000).toFixed(1).replace('.',',')+' mil':v}</em>`:''}</i>${x===dkey()?'hoje':dt.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')}</div>`}).join('');
   $('#dayslab').textContent=`Sua meta é ${fmt(k.target)} kcal por dia. Barra amarela passou da meta.`;
-  $('#aimsg').textContent=sample?'':aiChecked?'A estimativa por IA não está disponível nesta tela. Você ainda pode digitar as calorias.':'';
+  $('#aimsg').textContent=sample?'':aiChecked?'Descreva o prato ou tire a foto e escreva o que tem nele: o app calcula as calorias pela tabela TACO.':'';
 }
 $('#meals').addEventListener('click',e=>{
   const b=e.target.closest('[data-del]');if(!b)return;
@@ -593,11 +593,10 @@ $('#bman').onclick=()=>{
 };
 
 $('#bdesc').onclick=()=>{
-  if(!sample){$('#bman').click();return}
-  openM(`<h2>Descrever com IA</h2><p class="mute">Escreva o que comeu e a quantidade. A IA calcula as calorias.</p>${tipoSel()}
+  openM(`<h2>${sample?'Descrever com IA':'Descrever refeição'}</h2><p class="mute">Escreva o que comeu e a quantidade. ${sample?'A IA':'O app'} calcula as calorias.</p>${tipoSel()}
    <label class="f" for="mnote">O que você comeu?</label><textarea id="mnote" placeholder="Ex.: 2 colheres de arroz, 1 concha de feijão, 1 filé de frango grelhado e salada"></textarea>
    <div id="mres"></div><div class="row" id="mact" style="margin-top:12px"><button type="button" data-close>Cancelar</button><button class="pri" type="button" id="mgo">Calcular calorias</button></div>`);
-  $('#mgo').onclick=()=>{const n=$('#mnote').value.trim();if(!n){$('#mres').innerHTML='<p class="err">Escreva o que comeu.</p>';return}analyze(null,null,n)};
+  $('#mgo').onclick=()=>{const n=$('#mnote').value.trim();if(!n){$('#mres').innerHTML='<p class="err">Escreva o que comeu.</p>';return}if(sample)analyze(null,null,n);else analyzeLocal(n,null)};
 };
 
 $('#photo').addEventListener('change',async e=>{
@@ -605,10 +604,10 @@ $('#photo').addEventListener('change',async e=>{
   let big,thumb,url;
   try{[big,thumb,url]=await prep(file)}catch(err){openM(`<h2>Não consegui abrir a foto</h2><p>Tente outra imagem em JPG ou PNG.</p><button type="button" data-close>Fechar</button>`);return}
   openM(`<h2>Sua refeição</h2><img class="prev" src="${url}" alt="Foto da refeição">${tipoSel()}
-   <label class="f" for="mnote">Quer contar algo? <span class="mute">(opcional)</span></label><input id="mnote" placeholder="Ex.: arroz integral, frango sem pele, prato raso">
-   <div id="mres"></div><div class="row" id="mact" style="margin-top:12px"><button type="button" data-close>Cancelar</button><button class="pri" type="button" id="mgo">${sample&&canImg?'Calcular calorias':'Digitar calorias'}</button></div>`);
-  $('#mgo').onclick=()=>{if(sample&&canImg)analyze(big,thumb,$('#mnote').value.trim());else manualAfter(thumb)};
-  if(!(sample&&canImg))$('#mres').innerHTML='<p class="mute">A análise de fotos por IA não está disponível nesta tela. Digite as calorias e a foto fica salva junto.</p>';
+   <label class="f" for="mnote">${sample&&canImg?'Quer contar algo? <span class="mute">(opcional)</span>':'O que tem no prato?'}</label><input id="mnote" placeholder="${sample&&canImg?'Ex.: arroz integral, frango sem pele, prato raso':'Ex.: 3 colheres de arroz, 1 concha de feijão, 1 filé de frango, salada'}">
+   <div id="mres"></div><div class="row" id="mact" style="margin-top:12px"><button type="button" data-close>Cancelar</button><button class="pri" type="button" id="mgo">Calcular calorias</button></div>`);
+  $('#mgo').onclick=()=>{if(sample&&canImg)analyze(big,thumb,$('#mnote').value.trim());else analyzeLocal($('#mnote').value.trim(),thumb)};
+  if(!(sample&&canImg))$('#mres').innerHTML='<p class="mute">Escreva o que tem no prato e a quantidade. O app calcula as calorias e a foto fica salva junto.</p>';
 });
 function manualAfter(thumb){
   $('#mres').innerHTML=`<label class="f" for="mname">O que é?</label><input id="mname" placeholder="Ex.: almoço"><label class="f" for="mkcal">Calorias (kcal)</label><input id="mkcal" type="number" inputmode="numeric">`;
@@ -626,6 +625,76 @@ function prep(file){
     img.onerror=rej;img.src=url;
   });
 }
+/* ---------- cálculo sem IA (tabela TACO aproximada) ---------- */
+const FOODS=[
+// [apelidos separados por |, kcal, prot, carbo, gord (por 100 g), unidade, gramas por unidade]
+['arroz integral',124,2.6,25.8,1,'colher de sopa',25],['arroz',128,2.5,28.1,.2,'colher de sopa',25],
+['feijão preto|feijao preto',77,4.5,14,.5,'concha',86],['feijoada',117,8.7,11.6,6.5,'concha',150],['feijão|feijao',76,4.8,13.6,.5,'concha',86],
+['macarrão|macarrao|espaguete|massa',158,5.8,30.7,.9,'pegador',110],['lasanha',160,8,16,7,'pedaço',200],
+['batata-doce|batata doce',77,.6,18.4,.1,'unidade',150],['batata frita|fritas',267,5,35.6,13.1,'porção',100],['purê|pure',90,2,14,3,'colher de sopa',45],['batata',52,1.2,11.9,0,'unidade',140],
+['mandioca|aipim|macaxeira',125,.6,30.1,.3,'pedaço',100],['cuscuz',113,2.2,25.3,.7,'pedaço',100],['farofa',406,2.1,80.3,9.1,'colher de sopa',15],
+['pão de queijo|pao de queijo',363,5.1,34.2,24.6,'unidade',25],['pão integral|pao integral|pao de forma|pão de forma',253,9.4,49.9,3.7,'fatia',25],['pão|pao',300,8,58.6,3.1,'unidade',50],
+['tapioca',240,0,60,0,'unidade',40],['aveia',394,13.9,66.6,8.5,'colher de sopa',15],['granola',420,10,65,14,'colher de sopa',15],['biscoito|bolacha',432,10,68.7,12.4,'unidade',6],['bolo',330,5,50,12,'fatia',60],
+['omelete',190,12,1,15,'unidade',100],['ovo frito',240,15.6,1.2,18.6,'unidade',50],['ovo|ovos',146,13.3,.6,9.5,'unidade',50],
+['frango|peito de frango|galinha',159,32,0,2.5,'filé',100],['carne moída|carne moida|patinho',219,35.9,0,7.3,'colher de sopa',30],['carne|bife|alcatra|contra file|contrafile|picanha',241,31.9,0,11.6,'bife',100],
+['tilápia|tilapia|peixe',128,26,0,2.6,'filé',120],['atum',118,26,0,1,'lata',120],['sardinha',208,25,0,11,'lata',125],['linguiça|linguica|salsicha',296,16,2,25,'unidade',60],
+['queijo minas|minas frescal',264,17.4,3.2,20.2,'fatia',30],['queijo|mussarela|muçarela',330,22.6,3,25.2,'fatia',20],['requeijão|requeijao',257,9.6,2.4,23.4,'colher de sopa',30],['presunto|peito de peru',94,14.3,2.1,2.7,'fatia',15],
+['iogurte',51,4.1,1.9,3,'pote',170],['leite desnatado',35,3.4,5,.1,'copo',200],['leite',61,3.2,4.6,3.3,'copo',200],['whey',400,80,8,6,'scoop',30],
+['café com leite|cafe-com-leite',40,1.6,2.5,1.7,'xícara',150],['café|cafe|chá|cha',2,0,0,0,'xícara',50],['açúcar|acucar',387,0,99.6,0,'colher de chá',5],['mel',309,0,84,0,'colher de sopa',20],
+['manteiga|margarina',726,.4,.1,82,'colher de chá',5],['azeite|oleo|óleo',884,0,0,100,'colher de sopa',13],
+['banana',98,1.3,26,.1,'unidade',80],['maçã|maca',56,.3,15.2,0,'unidade',130],['mamão|mamao',40,.5,10.4,.1,'fatia',150],['laranja',37,1,8.9,.1,'unidade',150],['morango',30,.9,6.8,.3,'unidade',12],
+['melancia',33,.9,8.1,0,'fatia',200],['melão|melao',29,.7,7.5,0,'fatia',150],['abacaxi',48,.9,12.3,.1,'fatia',80],['abacate',96,1.2,6,8.4,'colher de sopa',30],['uva',53,.7,13.6,.2,'unidade',5],['manga',64,.4,16.7,.3,'unidade',200],['pera',53,.6,14,.1,'unidade',130],['açaí|acai',247,2,30,13,'tigela',300],
+['salada|alface|folhas|rucula|rúcula',15,1.3,2.5,.2,'prato',50],['tomate',15,1.1,3.1,.2,'unidade',100],['cenoura',34,1.3,7.7,.2,'unidade',80],['brócolis|brocolis|couve-flor',25,2.1,4.4,.5,'colher de sopa',20],['legumes|abobrinha|chuchu|vagem',35,1.5,7,.3,'colher de sopa',25],
+['castanha',643,14.5,15,63.5,'unidade',4],['amendoim',544,27,20.3,43.9,'colher de sopa',15],['pasta de amendoim',588,25,20,50,'colher de sopa',15],['chocolate',540,7.2,59.6,30.3,'quadrado',5],['sorvete',200,3.5,24,10,'bola',60],
+['pizza',280,12,30,12,'fatia',120],['hambúrguer|hamburguer|lanche|sanduiche|sanduíche',250,12,28,10,'unidade',200],['salgado|coxinha|pastel',280,9,30,14,'unidade',100],['esfiha|esfirra',270,9,35,10,'unidade',80],
+['refrigerante|coca',39,0,10,0,'lata',350],['refrigerante zero|coca zero',0,0,0,0,'lata',350],['suco de laranja|suco',45,.7,10.4,.1,'copo',200],['cerveja',41,.3,3.3,0,'lata',350],['vinho',85,.1,2.6,0,'taça',150]
+].map(([a,kcal,p,c,f,un,ug])=>({al:a.split('|').map(s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()),n:a.split('|')[0],kcal,p,c,f,un,ug}));
+const NUMW={um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,meio:.5,meia:.5};
+function calcLocal(txt){
+  const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  const parts=norm(txt).replace(/cafe com leite/g,'cafe-com-leite').split(/,|;|\n|\+| e | com /).map(s=>s.trim()).filter(Boolean);
+  const itens=[],nao=[];
+  for(const pt of parts){
+    let best=null,bl=0;
+    for(const fd of FOODS)for(const a of fd.al)if(a.length>bl&&new RegExp('(^|[^a-z])'+a.replace(/[-]/g,'.')+'(s|es)?($|[^a-z])').test(pt)){best=fd;bl=a.length}
+    if(!best){nao.push(pt);continue}
+    let g=null;const mg=pt.match(/(\d+(?:[.,]\d+)?)\s*(g|gr|gramas?)\b/),ml=pt.match(/(\d+(?:[.,]\d+)?)\s*ml\b/);
+    if(mg)g=+mg[1].replace(',','.');else if(ml)g=+ml[1].replace(',','.');
+    else{
+      let q=1;const mn=pt.match(/(\d+(?:[.,]\d+)?)/);if(mn)q=+mn[1].replace(',','.');else{for(const w in NUMW)if(new RegExp('(^|\\s)'+w+'(\\s|$)').test(pt)){q=NUMW[w];break}}
+      let u=best.ug;
+      if(/colher(es)? de (cha|cafe)/.test(pt))u=best.un==='colher de chá'?best.ug:best.ug/3;
+      else if(/colher(es)?/.test(pt)&&best.un!=='colher de sopa'&&best.un!=='colher de chá')u=best.un==='concha'?best.ug/3.5:25;
+      else if(/concha/.test(pt)&&best.un!=='concha')u=86;
+      else if(/prato/.test(pt)&&best.un!=='prato')u=best.ug*2;
+      else if(/(xicara|xícara)/.test(pt)&&best.un!=='xícara')u=120;
+      else if(/copo/.test(pt)&&best.un!=='copo')u=200;
+      else if(/fatia/.test(pt)&&best.un!=='fatia')u=Math.min(best.ug,40);
+      g=q*u;
+    }
+    g=Math.max(1,Math.round(g));
+    itens.push({nome:best.n,porcao:g+' g',kcal:Math.round(best.kcal*g/100),p:best.p*g/100,c:best.c*g/100,f:best.f*g/100});
+  }
+  return {itens,nao};
+}
+function analyzeLocal(note,thumb){
+  const res=$('#mres'),go=$('#mgo');
+  if(!note){res.innerHTML='<p class="err">Escreva o que comeu, com a quantidade. Ex.: 3 colheres de arroz, 1 concha de feijão, 1 filé de frango.</p>';return}
+  const {itens,nao}=calcLocal(note);
+  if(!itens.length){res.innerHTML=`<p class="err">Não reconheci os alimentos. Tente escrever de outro jeito, por exemplo: 2 ovos, 1 pão, 1 banana.</p>`;return}
+  res.innerHTML=`<h3 style="margin-top:16px">O que calculei</h3><div class="items">${itens.map((x,i)=>`<div><span>${esc(x.nome)}<small>${esc(x.porcao)}</small></span><input type="number" inputmode="numeric" data-i="${i}" value="${x.kcal}" aria-label="Calorias de ${esc(x.nome)}"></div>`).join('')}</div>
+   <div class="total"><span style="font-size:16px">Total</span><span><span id="mtot"></span> kcal</span></div>${nao.length?`<p class="mute">Não reconheci: ${esc(nao.join(', '))}. Se quiser, descreva de outro jeito ou ajuste o total.</p>`:''}<p class="mute">Calculado pela tabela TACO com porções caseiras. Ajuste os números se souber o valor certo.</p>`;
+  const tot=()=>{let s=0;res.querySelectorAll('input[data-i]').forEach(el=>s+=+el.value||0);$('#mtot').textContent=fmt(s);return s};tot();
+  res.oninput=tot;
+  go.textContent='Adicionar ao dia';
+  go.onclick=()=>{
+    res.querySelectorAll('input[data-i]').forEach(el=>itens[+el.dataset.i].kcal=Math.round(+el.value||0));
+    const total=tot(),orig=itens.reduce((a,x)=>a+x.kcal,0)||1,f=1;
+    addMeal({tipo:$('#mtipo').value,name:itens.map(x=>x.nome).join(', ').slice(0,140),kcal:total,p:Math.round(itens.reduce((a,x)=>a+x.p,0)),c:Math.round(itens.reduce((a,x)=>a+x.c,0)),f:Math.round(itens.reduce((a,x)=>a+x.f,0)),thumb:thumb||'',itens:itens.map(x=>({nome:x.nome,porcao:x.porcao,kcal:x.kcal}))});
+    closeM();toast('Refeição adicionada');
+  };
+}
+
 async function analyze(blob,thumb,note){
   const res=$('#mres'),go=$('#mgo');
   res.innerHTML='<div class="loading"><span class="spin"></span>Calculando as calorias...</div>';go.disabled=true;
