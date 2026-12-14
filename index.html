@@ -356,6 +356,8 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;j
     <h3>Seus dados</h3>
     <p class="mute" id="pdata"></p>
     <button class="ghost" id="redo" type="button">Refazer questionário</button>
+    <div class="row" style="margin-top:10px"><button class="ghost" id="dexp" type="button">Copiar meus dados</button><button class="ghost" id="dimp" type="button">Colar dados</button></div>
+    <p class="mute" style="margin:8px 0 0">Use para levar tudo de uma versão do app para a outra: copie aqui e cole na outra.</p>
   </div>
 </div></section>
 
@@ -467,7 +469,7 @@ const opt=(name,v,on,icon,t,s)=>`<label class="opt"><input type="radio" name="${
 const dots=n=>Array.from({length:n},()=>'<i style="display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin:0 1px"></i>').join('');
 const OSTEPS=[
  ()=>`${ILLU}<h1 style="text-align:center">Vamos montar seu plano</h1><p class="mute" style="text-align:center">Algumas perguntas rápidas e você recebe sua meta de calorias e um cardápio. Seus dados ficam salvos só neste aparelho.</p>
-  <label class="f" for="o-name">Como podemos te chamar?</label><input id="o-name" value="${esc(od.name||'')}" placeholder="Seu nome (opcional)">
+  <button type="button" class="ghost" id="oimp" style="width:100%;margin-top:6px">Já tenho dados: colar do outro app</button><label class="f" for="o-name">Como podemos te chamar?</label><input id="o-name" value="${esc(od.name||'')}" placeholder="Seu nome (opcional)">
   <label class="f">Sexo biológico <span class="mute">(muda o cálculo)</span></label>
   <div class="opts">${opt('sex','f',od.sex==='f','♀','Feminino')}${opt('sex','m',od.sex==='m','♂','Masculino')}</div>
   <label class="f" for="o-age">Idade</label><input id="o-age" type="number" inputmode="numeric" min="14" max="100" value="${esc(od.age||'')}" placeholder="Ex.: 32">`,
@@ -1059,6 +1061,34 @@ $('#mfile').addEventListener('change',e=>{
   im.onload=()=>{const s=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);save('meta'+i,{img:c.toDataURL('image/jpeg',.72)});mRender();toast('Foto da meta salva')};
   im.onerror=()=>toast('Não consegui abrir essa imagem');im.src=url;
 });
+
+/* copiar e colar dados entre versões */
+const DKEY=/^(profile|fast|weights|plan|gw|meta[0-3]|day-\d{4}-\d\d-\d\d|ex-\d{4}-\d\d-\d\d)$/;
+function dadosTexto(){
+  const k={};
+  if(S.profile)k.profile=S.profile;k.fast=S.fast;k.weights=S.weights;if(S.plan)k.plan=S.plan;if(S.gw)k.gw=S.gw;
+  (S.metas||[]).forEach((m,i)=>{if(m&&m.img)k['meta'+i]=m});
+  for(const d in S.days)if(S.days[d]?.meals?.length)k['day-'+d]=S.days[d];
+  for(const d in S.ex)if(S.ex[d]?.items?.length)k['ex-'+d]=S.ex[d];
+  return 'EMAGRECA1:'+JSON.stringify(k);
+}
+$('#dexp').onclick=()=>{
+  const t=dadosTexto();
+  const mostrar=()=>{openM(`<h2>Seus dados</h2><p class="mute">Toque no quadro, selecione tudo e copie. Depois abra a outra versão do app e use "Colar dados".</p><textarea id="dtxt" readonly style="min-height:160px"></textarea><div class="row" style="margin-top:12px"><button type="button" data-close>Fechar</button></div>`);const a=$('#dtxt');a.value=t;a.focus();a.select()};
+  try{navigator.clipboard.writeText(t).then(()=>toast('Dados copiados! Agora cole na outra versão do app.'),mostrar)}catch(e){mostrar()}
+};
+function colarDados(){
+  openM(`<h2>Colar dados</h2><p class="mute">Na outra versão do app, vá em Progresso e toque em "Copiar meus dados". Depois cole aqui. Os dados deste aparelho serão substituídos.</p><textarea id="dtxt" placeholder="Cole aqui o texto que começa com EMAGRECA1:" style="min-height:160px"></textarea><p class="err" id="derr"></p><div class="row"><button type="button" data-close>Cancelar</button><button class="pri" type="button" id="dok">Colar meus dados</button></div>`);
+  $('#dok').onclick=()=>{
+    const raw=$('#dtxt').value.trim();let o=null;
+    try{if(raw.startsWith('EMAGRECA1:'))o=JSON.parse(raw.slice(10))}catch(e){}
+    if(!o||typeof o!=='object'||!o.profile){$('#derr').textContent='Não reconheci esse texto. Copie de novo, completo, e cole aqui.';return}
+    let n=0;for(const k of Object.keys(o)){const v=o[k];if(DKEY.test(k)&&v&&typeof v==='object'&&!Array.isArray(v)){save(k,v);n++}}
+    closeM();G.built=false;Y.built=false;location.hash='#hoje';route();toast(`Pronto! ${n} itens trazidos do outro app.`);
+  };
+}
+$('#dimp').onclick=colarDados;
+$('#oform').addEventListener('click',e=>{if(e.target.closest('#oimp'))colarDados()});
 
 /* ---------- progresso ---------- */
 function addWeight(kg){
