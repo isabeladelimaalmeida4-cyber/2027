@@ -896,19 +896,22 @@ const GPL=[
 {d:"Sex",v:"4gmg1MhFd48",vt:"Melhor treino para secar braços em casa (Carol Borba)",t:"Corpo todo",x:"O mais puxado, com costas para a postura.",ex:["burpee","flexao","agach","abdu","remada","toque","bici"],act:"casa"},
 {d:"Sáb",v:"XrUTo7iLphE",vt:"Treino completo para pernas e glúteos em casa (Carol Borba)",t:"Corpo todo",x:"Cardio forte, glúteos e cintura.",ex:["skipping","socos","fogo","ponte","triceps","pranchalat","elev"],act:"casa"}
 ];
-const GNIV={ini:{w:30,r:30,rod:2},int:{w:40,r:20,rod:3}},GCALMO={w:45,r:10,rod:1};
+const GNIV={ini:{w:30,r:30,rod:2},int:{w:40,r:20,rod:3}},GCALMO={ini:{w:40,r:15,rod:1},int:{w:45,r:10,rod:2}};
+const GEXTRA={Dom:['pranchalat','remada'],Seg:['burpee','elev'],Ter:['agsalto','toque'],Qua:['escalador','fogo'],Qui:['burpee','pranchalat'],Sex:['agsalto','vacuo'],'Sáb':['escalador','abd']};
+const gex=p=>gniv()==='int'?p.ex.concat(GEXTRA[p.d]||[]):p.ex;
 const GFASES=[["Semanas 1 a 4","Base","aprenda os movimentos no nível iniciante e caminhe nos dias livres."],["Semanas 5 a 8","Força","passe para o intermediário e capriche na descida lenta."],["Semanas 9 a 12","Definição","intermediário e mais uma caminhada rápida de 30 minutos por semana."]];
 const G={dia:new Date().getDay(),fila:[],pos:0,resta:0,timer:null,ctx:null,built:false};
 const gniv=()=>(S.gw&&S.gw.nivel)||'ini';
-const gcfg=()=>GPL[G.dia].calmo?GCALMO:GNIV[gniv()];
-const gdur=p=>{const c=p.calmo?GCALMO:GNIV[gniv()];return Math.round(p.ex.length*c.rod*(c.w+c.r)/60)};
+const gcfg=()=>(GPL[G.dia].calmo?GCALMO:GNIV)[gniv()];
+const gdur=p=>{const c=(p.calmo?GCALMO:GNIV)[gniv()];return Math.round(gex(p).length*c.rod*(c.w+c.r)/60)};
 function gwSemana(){const ini=S.gw&&S.gw.inicio;if(!ini)return 0;const [y,m,d]=ini.split('-').map(Number);const hj=new Date();hj.setHours(0,0,0,0);return Math.floor((hj-new Date(y,m-1,d))/864e5/7)+1}
 function gwStop(){clearInterval(G.timer);G.timer=null}
 function gwMontar(){
   const p=GPL[G.dia],c=gcfg();G.fila=[];
-  for(let r=1;r<=c.rod;r++)p.ex.forEach((id,i)=>{
+  const L=gex(p);
+  for(let r=1;r<=c.rod;r++)L.forEach((id,i)=>{
     G.fila.push({id,tipo:'ex',s:c.w,r});
-    if(!(r===c.rod&&i===p.ex.length-1))G.fila.push({id:p.ex[i+1]||p.ex[0],tipo:'desc',s:c.r,r:i===p.ex.length-1?r+1:r});
+    if(!(r===c.rod&&i===L.length-1))G.fila.push({id:L[i+1]||L[0],tipo:'desc',s:c.r,r:i===L.length-1?r+1:r});
   });
   G.pos=0;G.resta=G.fila[0]?G.fila[0].s:0;G.built=true;gwStop();gwDraw();
 }
@@ -952,11 +955,11 @@ function gwRender(){
   const p=GPL[G.dia],c=gcfg();
   $('#gwdone').textContent=`Já fiz este treino · ${fmt(gwKcal(p))} kcal`;
   $('#gwtit').textContent=p.t+(p.ex.length?` · ${gdur(p)} min`:'');
-  $('#gwl').innerHTML=p.ex.length?`<p class="mute" style="margin:12px 0 0">${p.x} ${c.rod} ${c.rod>1?'rodadas':'rodada'} de ${c.w}s de exercício e ${c.r}s de descanso. Toque num exercício para ver como fazer.</p><a class="vid" style="margin-top:10px" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=${p.v}"><i style="background:#ff0033"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4l14 8-14 8z"/></svg></i><span>Vídeo do dia: ${p.vt}</span></a>`+p.ex.map((id,i)=>{const e=GEX[id];return `<details><summary><span>${i+1}. ${e.n}</span><span class="tag">${e.g}</span></summary><ol>${e.s.map(s=>`<li>${s}</li>`).join('')}</ol><p><b>Cuidado:</b> ${e.e}</p><p><b>Mais fácil:</b> ${e.f}</p></details>`}).join(''):'';
+  $('#gwl').innerHTML=p.ex.length?`<p class="mute" style="margin:12px 0 0">${p.x} ${c.rod} ${c.rod>1?'rodadas':'rodada'} de ${c.w}s de exercício e ${c.r}s de descanso. ${gniv()==='int'?'Nível intermediário: mais 2 exercícios, mais tempo e mais rodadas. ':'Nível iniciante: menos exercícios e mais descanso. '}Toque num exercício para ver como fazer.</p><a class="vid" style="margin-top:10px" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=${p.v}"><i style="background:#ff0033"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4l14 8-14 8z"/></svg></i><span>Vídeo do dia: ${p.vt}</span></a>`+gex(p).map((id,i)=>{const e=GEX[id];return `<details><summary><span>${i+1}. ${e.n}</span><span class="tag">${e.g}</span></summary><ol>${e.s.map(s=>`<li>${s}</li>`).join('')}</ol><p><b>Cuidado:</b> ${e.e}</p><p><b>Mais fácil:</b> ${e.f}</p></details>`}).join(''):'';
   if(!G.built)gwMontar();else gwDraw();
 }
 $('#gwdias').addEventListener('click',e=>{const b=e.target.closest('[data-gd]');if(!b)return;G.dia=+b.dataset.gd;G.built=false;gwRender()});
-$('#gwniv').addEventListener('click',e=>{const b=e.target.closest('[data-gn]');if(!b)return;save('gw',{...(S.gw||{}),nivel:b.dataset.gn});G.built=false;gwRender()});
+$('#gwniv').addEventListener('click',e=>{const b=e.target.closest('[data-gn]');if(!b)return;save('gw',{...(S.gw||{}),nivel:b.dataset.gn});G.built=false;gwRender();const p=GPL[G.dia];toast(`${b.dataset.gn==='int'?'Intermediário':'Iniciante'}: ${gex(p).length} exercícios, ${gdur(p)} minutos`)});
 $('#gwini').onclick=()=>{save('gw',{...(S.gw||{}),inicio:dkey(),nivel:'ini'});G.built=false;gwRender();toast('Plano de 12 semanas começou hoje')};
 $('#gwplay').onclick=()=>{try{G.ctx=G.ctx||new (window.AudioContext||window.webkitAudioContext)();if(G.ctx.resume)G.ctx.resume()}catch(e){}if(G.timer)gwStop();else G.timer=setInterval(gwTick,1000);gwDraw()};
 $('#gwskip').onclick=()=>gwNext();
