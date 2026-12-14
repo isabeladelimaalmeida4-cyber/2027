@@ -278,7 +278,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;j
     <h3 style="margin-top:18px">Como o treino segue as suas fotos</h3>
     <div class="gwl">
       <details><summary><span>Cintura fina e barriga chapada</span><span class="tag">Cintura</span></summary><p>Prancha lateral, vácuo abdominal, bicicleta e elevação de pernas aparecem toda semana. Eles firmam a cintura sem engrossar.</p></details>
-      <details><summary><span>Braços finos e definidos</span><span class="tag">Braços</span></summary><p>Flexão, tríceps, socos e círculos de braço, com muitas repetições e sem peso, para definir sem aumentar o volume.</p></details>
+      <details><summary><span>Braços finos e definidos</span><span class="tag">Braços</span></summary><p>Sem flexão e sem tríceps. Os braços trabalham com socos, socos para cima, tesoura de braços e círculos: movimentos rápidos, leves e sem peso, que gastam calorias e deixam o braço firme sem ganhar volume.</p></details>
       <details><summary><span>Glúteo redondo e empinado</span><span class="tag">Glúteos</span></summary><p>Ponte, coice, hidrante e abdução em todos os dias de treino, trabalhando o glúteo por cima e pelos lados.</p></details>
       <details><summary><span>Pernas longas e magras</span><span class="tag">Cardio</span></summary><p>Cardio todo dia (polichinelo, corrida parada, escalador, burpee) em vez de carga pesada, que deixaria as coxas mais grossas.</p></details>
       <details><summary><span>Postura reta</span><span class="tag">Costas</span></summary><p>Superman às terças e sextas, e prancha quase todo dia, fortalecem as costas e o abdômen, o que deixa a silhueta mais alongada nas fotos de lado.</p></details>
@@ -882,6 +882,8 @@ arvore:{n:"Árvore",g:"Yoga",s:["Em pé, passe o peso para uma perna.","Apoie a 
 pranchalat:{n:"Prancha lateral",g:"Cintura",s:["Deite de lado, cotovelo embaixo do ombro.","Tire o quadril do chão, corpo em linha reta.","Segure e respire, braço de cima para o teto.","Troque de lado na metade do tempo."],e:"Quadril caindo para trás. Mantenha o corpo alinhado.",f:"Apoie o joelho de baixo no chão."},
 vacuo:{n:"Vácuo abdominal",g:"Cintura",s:["Em pé, incline um pouco o tronco, mãos nas coxas.","Solte todo o ar dos pulmões.","Puxe o umbigo para dentro e para cima, sem respirar.","Segure 10 a 15 segundos, respire e repita."],e:"Prender o ar com os pulmões cheios. O certo é com eles vazios.",f:"Faça deitada de barriga para cima, joelhos dobrados."},
 fogo:{n:"Hidrante",g:"Glúteos",s:["Fique de quatro, mãos abaixo dos ombros.","Com o joelho dobrado, abra a perna para o lado.","Suba até a altura do quadril e desça devagar.","Metade do tempo de cada lado."],e:"Inclinar o tronco para o lado. Só a perna se move.",f:"Movimento menor, sem subir tanto o joelho."},
+tesoura:{n:"Tesoura de braços",g:"Braços",s:["Em pé, estique os braços à frente na altura do peito.","Cruze um braço por cima do outro, rápido.","Abra e cruze de novo, trocando qual fica por cima.","Mantenha os braços esticados e o ritmo acelerado."],e:"Deixar os braços caírem. Eles ficam na linha do peito.",f:"Faça mais devagar."},
+socoalto:{n:"Socos para cima",g:"Braços",s:["Em pé, punhos na altura dos ombros.","Soque para cima, um braço de cada vez.","Estique o braço todo e volte rápido.","Mantenha a barriga contraída."],e:"Arquear as costas. Fique reta.",f:"Socos mais lentos."},
 gato:{n:"Gato e vaca",g:"Mobilidade",s:["Fique de quatro.","Arredonde as costas olhando para o umbigo.","Depois afunde a coluna olhando para frente.","Alterne devagar com a respiração."],e:"Fazer rápido. É um movimento lento.",f:"Faça sentada numa cadeira, com as mãos nos joelhos."},
 crianca:{n:"Postura da criança",g:"Mobilidade",s:["Ajoelhe e sente nos calcanhares.","Leve o tronco à frente, braços esticados.","Encoste a testa no chão.","Respire fundo e relaxe."],e:"Prender a respiração. Solte o ar devagar.",f:"Coloque uma almofada entre o quadril e os calcanhares."},
 posterior:{n:"Alongamento posterior",g:"Mobilidade",s:["Sente com as pernas esticadas.","Incline o tronco à frente com a coluna longa.","Vá até sentir alongar atrás da coxa.","Segure sem dar trancos."],e:"Forçar até doer. Deve ser confortável.",f:"Dobre levemente os joelhos."},
@@ -889,12 +891,12 @@ quadril:{n:"Alongamento de quadril",g:"Mobilidade",s:["Deite e cruze um tornozel
 };
 const GPL=[
 {d:"Dom",v:"4fy_Ofwue6o",vt:"Aula completa de alongamento e mobilidade em 15 minutos",t:"Corpo todo leve",x:"Dia mais leve para recuperar, sem parar de se mexer.",ex:["gato","circulos","vacuo","ponte","crianca","quadril"],calmo:true,act:"alongamento"},
-{d:"Seg",v:"6wX8eOnCp5E",vt:"Melhores exercícios para tonificar o corpo todo e perder gordura (Carol Borba)",t:"Corpo todo",x:"Braços, glúteos e cintura, com cardio.",ex:["polichinelo","flexao","agach","socos","ponte","pranchalat","bici"],act:"casa"},
-{d:"Ter",v:"dQGaGBDo3lE",vt:"15 minutos de treino focado nos braços (Carol Borba)",t:"Corpo todo",x:"Tríceps, glúteo lateral, barriga chapada e postura.",ex:["escalador","triceps","fogo","circulos","vacuo","remada","elev"],act:"casa"},
-{d:"Qua",v:"8SimhLOrZ3M",vt:"Treino GAP: glúteos, abdômen e pernas, aula completa",t:"Corpo todo",x:"Braços firmes, glúteos e cintura fina.",ex:["skipping","toque","ponte","abdu","flexao","pranchalat","bici"],act:"casa"},
-{d:"Qui",v:"2yjB_UiirgQ",vt:"Cardio HIIT para queimar gordura em 15 minutos (Carol Borba)",t:"Corpo todo",x:"Socos, tríceps, glúteos e abdômen.",ex:["polichinelo","triceps","afundo","coice","socos","vacuo","elev"],act:"casa"},
-{d:"Sex",v:"4gmg1MhFd48",vt:"Melhor treino para secar braços em casa (Carol Borba)",t:"Corpo todo",x:"O mais puxado, com costas para a postura.",ex:["burpee","flexao","agach","abdu","remada","toque","bici"],act:"casa"},
-{d:"Sáb",v:"XrUTo7iLphE",vt:"Treino completo para pernas e glúteos em casa (Carol Borba)",t:"Corpo todo",x:"Cardio forte, glúteos e cintura.",ex:["skipping","socos","fogo","ponte","triceps","pranchalat","elev"],act:"casa"}
+{d:"Seg",v:"6wX8eOnCp5E",vt:"Melhores exercícios para tonificar o corpo todo e perder gordura (Carol Borba)",t:"Corpo todo",x:"Braços, glúteos e cintura, com cardio.",ex:["polichinelo","tesoura","agach","socos","ponte","pranchalat","bici"],act:"casa"},
+{d:"Ter",v:"dQGaGBDo3lE",vt:"15 minutos de treino focado nos braços (Carol Borba)",t:"Corpo todo",x:"Braços, glúteo lateral, barriga chapada e postura.",ex:["escalador","tesoura","fogo","circulos","vacuo","remada","elev"],act:"casa"},
+{d:"Qua",v:"8SimhLOrZ3M",vt:"Treino GAP: glúteos, abdômen e pernas, aula completa",t:"Corpo todo",x:"Braços firmes, glúteos e cintura fina.",ex:["skipping","toque","ponte","abdu","socoalto","pranchalat","bici"],act:"casa"},
+{d:"Qui",v:"2yjB_UiirgQ",vt:"Cardio HIIT para queimar gordura em 15 minutos (Carol Borba)",t:"Corpo todo",x:"Socos, glúteos e abdômen.",ex:["polichinelo","socoalto","afundo","coice","socos","vacuo","elev"],act:"casa"},
+{d:"Sex",v:"4gmg1MhFd48",vt:"Melhor treino para secar braços em casa (Carol Borba)",t:"Corpo todo",x:"O mais puxado, com costas para a postura.",ex:["burpee","tesoura","agach","abdu","remada","socoalto","bici"],act:"casa"},
+{d:"Sáb",v:"XrUTo7iLphE",vt:"Treino completo para pernas e glúteos em casa (Carol Borba)",t:"Corpo todo",x:"Cardio forte, glúteos e cintura.",ex:["skipping","socos","fogo","ponte","circulos","pranchalat","elev"],act:"casa"}
 ];
 const GNIV={ini:{w:30,r:30,rod:2},int:{w:40,r:20,rod:3}},GCALMO={ini:{w:40,r:15,rod:1},int:{w:45,r:10,rod:2}};
 const GEXTRA={Dom:['pranchalat','remada'],Seg:['burpee','elev'],Ter:['agsalto','toque'],Qua:['escalador','fogo'],Qui:['burpee','pranchalat'],Sex:['agsalto','vacuo'],'Sáb':['escalador','abd']};
@@ -1003,6 +1005,8 @@ const GPO={
  pranchalat:[po([24,58],[30,62],[56,76],[30,94],[42,94],[32,50],[34,38],[72,85],[88,94],[73,86],[89,94]),po([24,62],[30,66],[56,84],[30,94],[42,94],[32,54],[34,42],[72,90],[88,94],[73,91],[89,94])],
  vacuo:[sd([60,26],[56,32],[46,56],[54,44],[56,58],[48,74],[48,94]),sd([60,25],[56,31],[47,55],[54,43],[56,57],[48,74],[48,94])],
  fogo:[po([20,60],[28,64],[62,64],[28,78],[28,94],[30,78],[30,94],[62,90],[78,92],[64,94],[82,94]),po([20,60],[28,64],[62,64],[28,78],[28,94],[30,78],[30,94],[68,72],[82,78],[64,94],[82,94])],
+ tesoura:[po([50,14],[50,22],[50,52],[38,26],[26,26],[62,26],[74,26],[47,72],[46,94],[53,72],[54,94]),po([50,14],[50,22],[50,52],[54,28],[64,28],[46,29],[36,29],[47,72],[46,94],[53,72],[54,94])],
+ socoalto:[po([50,14],[50,22],[50,52],[42,30],[44,20],[58,30],[56,20],[47,72],[46,94],[53,72],[54,94]),po([50,14],[50,22],[50,52],[42,30],[44,20],[57,12],[58,0],[47,72],[46,94],[53,72],[54,94])],
  coice:[po([20,60],[28,64],[62,64],[28,78],[28,94],[30,78],[30,94],[62,90],[78,92],[64,94],[82,94]),po([20,60],[28,64],[62,64],[28,78],[28,94],[30,78],[30,94],[80,58],[84,40],[64,94],[82,94])],
  abdu:[po([14,86],[22,88],[52,90],[30,80],[40,82],[22,92],[14,94],[70,90],[90,90],[70,93],[90,94]),po([14,86],[22,88],[52,90],[30,80],[40,82],[22,92],[14,94],[70,80],[88,68],[70,93],[90,94])],
  quadril:[sd([16,88],[24,90],[50,92],[34,88],[50,84],[62,74],[74,94]),sd([16,88],[24,90],[50,92],[40,80],[56,74],[56,66],[66,80])]
