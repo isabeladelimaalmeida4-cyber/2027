@@ -238,7 +238,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;j
   <div class="acts">
     <label class="act main" for="photo" tabindex="0"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.6-2.2A1.5 1.5 0 0 1 9.8 4h4.4a1.5 1.5 0 0 1 1.2.8L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg></i>Foto do prato</label>
     <button class="act" id="bdesc" type="button"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.8 1.7 1.7.8-1.7.8L19 20l-.8-1.7-1.7-.8 1.7-.8z"/></svg></i>Descrever refeição</button>
-    <button class="act" id="bman" type="button"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>Digitar calorias</button>
+    <button class="act" id="bman" type="button"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>Adicionar refeição</button>
   </div>
   <input type="file" id="photo" accept="image/*" class="hide">
   <p class="mute" id="aimsg" style="margin:8px 4px 0;text-align:center"></p>
@@ -609,10 +609,12 @@ $('#photo').addEventListener('change',async e=>{
   $('#mgo').onclick=()=>{if(sample&&canImg)analyze(big,thumb,$('#mnote').value.trim());else analyzeLocal($('#mnote').value.trim(),thumb)};
   if(!(sample&&canImg))$('#mres').innerHTML='<p class="mute">Escreva o que tem no prato e a quantidade. O app calcula as calorias e a foto fica salva junto.</p>';
 });
-function manualAfter(thumb){
-  $('#mres').innerHTML=`<label class="f" for="mname">O que é?</label><input id="mname" placeholder="Ex.: almoço"><label class="f" for="mkcal">Calorias (kcal)</label><input id="mkcal" type="number" inputmode="numeric">`;
-  $('#mgo').textContent='Adicionar';
-  $('#mgo').onclick=()=>{const kc=+$('#mkcal').value;if(!(kc>0))return;addMeal({tipo:$('#mtipo').value,name:$('#mname').value.trim()||'Refeição',kcal:Math.round(kc),thumb});closeM();toast('Refeição adicionada')};
+function manualAfter(thumb,msg){
+  const n=($('#mnote')?.value||'').trim();
+  if(n){analyzeLocal(n,thumb);return}
+  $('#mres').innerHTML=`<p class="mute">${msg||''} Escreva acima o que tem no prato e a quantidade, e o app calcula as calorias.</p>`;
+  $('#mgo').textContent='Calcular calorias';
+  $('#mgo').onclick=()=>analyzeLocal(($('#mnote')?.value||'').trim(),thumb);
 }
 function prep(file){
   return new Promise((res,rej)=>{
@@ -710,7 +712,7 @@ Responda SOMENTE com JSON válido, sem texto antes ou depois, neste formato:
     const j=JSON.parse((r.text.match(/\{[\s\S]*\}/)||['{}'])[0]);
     const itens=(Array.isArray(j.itens)?j.itens:[]).map(x=>({nome:String(x.nome||'Alimento').slice(0,80),porcao:String(x.porcao||'').slice(0,40),kcal:Math.max(0,Math.round(+x.kcal||0))}));
     go.disabled=false;
-    if(!itens.length){res.innerHTML=`<p>${esc(j.observacao||'Não encontrei comida nessa foto.')}</p>`;go.textContent='Tentar de novo';return}
+    if(!itens.length){if(note){analyzeLocal(note,thumb);return}res.innerHTML=`<p>${esc(j.observacao||'Não encontrei comida nessa foto.')} Escreva acima o que tem no prato e toque em Calcular de novo.</p>`;go.textContent='Calcular calorias';go.onclick=()=>analyzeLocal(($('#mnote')?.value||'').trim(),thumb);return}
     res.innerHTML=`<h3 style="margin-top:16px">O que encontrei</h3><div class="items">${itens.map((x,i)=>`<div><span>${esc(x.nome)}<small>${esc(x.porcao)}</small></span><input type="number" inputmode="numeric" data-i="${i}" value="${x.kcal}" aria-label="Calorias de ${esc(x.nome)}"></div>`).join('')}</div>
      <div class="total"><span style="font-size:16px">Total</span><span><span id="mtot"></span> kcal</span></div>${j.observacao?`<p class="mute">${esc(j.observacao)}</p>`:''}<p class="mute">É uma estimativa. Ajuste os números se souber o valor certo.</p>`;
     const tot=()=>{let s=0;res.querySelectorAll('input[data-i]').forEach(el=>s+=+el.value||0);$('#mtot').textContent=fmt(s);return s};tot();
@@ -725,8 +727,8 @@ Responda SOMENTE com JSON válido, sem texto antes ou depois, neste formato:
   }catch(err){
     if(err?.name==='AbortError')return;
     go.disabled=false;
-    if(err?.code==='not_granted'){sample=null;res.innerHTML='<p>A IA não foi liberada. Você pode digitar as calorias.</p>';manualAfter(thumb);return}
-    res.innerHTML=`<p class="err">${err?.code==='rate_limited'?'Muitos pedidos seguidos. Espere um minuto e tente de novo.':'Não consegui calcular agora. Tente de novo.'}</p>`;go.textContent='Tentar de novo';
+    if(err?.code==='not_granted')sample=null;
+    manualAfter(thumb,'A IA não respondeu agora, então o app calcula pela tabela.');
   }finally{busy=null}
 }
 
