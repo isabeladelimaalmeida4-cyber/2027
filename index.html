@@ -584,12 +584,12 @@ function toast(msg,undo){$('#tmsg').textContent=msg;undoFn=undo;$('#tundo').clas
 $('#tundo').onclick=()=>{undoFn?.();undoFn=null;$('#toast').classList.remove('on')};
 
 $('#bman').onclick=()=>{
-  openM(`<h2>Digitar calorias</h2>${tipoSel()}
+  openM(`<h2>Adicionar refeição</h2>${tipoSel()}
   <label class="f" for="mname">O que você comeu?</label><input id="mname" placeholder="Ex.: arroz, feijão e frango">
-  <label class="f" for="mkcal">Calorias (kcal)</label><input id="mkcal" type="number" inputmode="numeric" placeholder="Ex.: 550">
+  <label class="f" for="mkcal">Calorias (kcal) <span class="mute">(opcional: deixe vazio e o app calcula)</span></label><input id="mkcal" type="number" inputmode="numeric" placeholder="Deixe vazio para calcular">
   <p id="merr" class="err"></p>
   <div class="row"><button type="button" data-close>Cancelar</button><button class="pri" type="button" id="mok">Adicionar</button></div>`);
-  $('#mok').onclick=()=>{const kc=+$('#mkcal').value;if(!(kc>0&&kc<6000)){$('#merr').textContent='Coloque as calorias, por exemplo 550.';return}addMeal({tipo:$('#mtipo').value,name:$('#mname').value.trim()||'Refeição',kcal:Math.round(kc)});closeM();toast('Refeição adicionada')};
+  $('#mok').onclick=()=>{const kc=+$('#mkcal').value;if(!$('#mkcal').value.trim()){const n=$('#mname').value.trim();if(!n){$('#merr').textContent='Escreva o que você comeu e a quantidade.';return}const r=calcLocal(n);if(!r.itens.length){$('#merr').textContent='Não reconheci os alimentos. Escreva de outro jeito (ex.: 2 ovos, 1 pão) ou coloque as calorias.';return}const t=r.itens.reduce((a,x)=>a+x.kcal,0);addMeal({tipo:$('#mtipo').value,name:r.itens.map(x=>x.nome).join(', ').slice(0,140),kcal:t,p:Math.round(r.itens.reduce((a,x)=>a+x.p,0)),c:Math.round(r.itens.reduce((a,x)=>a+x.c,0)),f:Math.round(r.itens.reduce((a,x)=>a+x.f,0)),itens:r.itens.map(x=>({nome:x.nome,porcao:x.porcao,kcal:x.kcal}))});closeM();toast(`Refeição adicionada: ${fmt(t)} kcal`+(r.nao.length?` (não reconheci: ${r.nao.join(', ')})`:''));return}if(!(kc>0&&kc<6000)){$('#merr').textContent='Coloque as calorias, por exemplo 550.';return}addMeal({tipo:$('#mtipo').value,name:$('#mname').value.trim()||'Refeição',kcal:Math.round(kc)});closeM();toast('Refeição adicionada')};
 };
 
 $('#bdesc').onclick=()=>{
@@ -652,7 +652,7 @@ const FOODS=[
 const NUMW={um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,meio:.5,meia:.5};
 function calcLocal(txt){
   const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-  const parts=norm(txt).replace(/cafe com leite/g,'cafe-com-leite').split(/,|;|\n|\+| e | com /).map(s=>s.trim()).filter(Boolean);
+  const parts=norm(txt).replace(/cafe com leite/g,'cafe-com-leite').replace(/\bsem [a-z-]+( de [a-z-]+)?/g,' ').split(/,|;|\n|\+| e | com /).map(s=>s.trim()).filter(Boolean);
   const itens=[],nao=[];
   for(const pt of parts){
     let best=null,bl=0;
