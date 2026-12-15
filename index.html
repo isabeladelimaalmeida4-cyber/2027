@@ -556,10 +556,16 @@ function renderHoje(){
   const ks=last7();
   const vals=ks.map(x=>(S.days[x]?.meals||[]).reduce((a,m)=>a+(+m.kcal||0),0));
   const mx=Math.max(k.target*1.15,...vals);
-  $('#days').innerHTML=ks.map((x,i)=>{const v=vals[i];const dt=new Date(x+'T12:00');return `<div class="${x===dkey()?'today':''}"><i class="${v>k.target?'over':v?'has':''}" style="height:${Math.max(4,v/mx*100)}%">${v?`<em>${v>=1000?(v/1000).toFixed(1).replace('.',',')+' mil':v}</em>`:''}</i>${x===dkey()?'hoje':dt.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')}</div>`}).join('');
-  $('#dayslab').textContent=`Sua meta é ${fmt(k.target)} kcal por dia. Barra amarela passou da meta.`;
+  $('#days').innerHTML=ks.map((x,i)=>{const v=vals[i];const dt=new Date(x+'T12:00');return `<div class="${x===dkey()?'today':''}" data-dk="${x}" role="button" tabindex="0" style="cursor:pointer" aria-label="Ver refeições do dia"><i class="${v>k.target?'over':v?'has':''}" style="height:${Math.max(4,v/mx*100)}%">${v?`<em>${v>=1000?(v/1000).toFixed(1).replace('.',',')+' mil':v}</em>`:''}</i>${x===dkey()?'hoje':dt.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')}</div>`}).join('');
+  $('#dayslab').textContent=`Sua meta é ${fmt(k.target)} kcal por dia. Barra amarela passou da meta. Toque num dia para ver as refeições.`;
   $('#aimsg').textContent=sample?'':aiChecked?'Descreva o prato ou tire a foto e escreva o que tem nele: o app calcula as calorias pela tabela TACO.':'';
 }
+$('#days').addEventListener('click',e=>{
+  const el=e.target.closest('[data-dk]');if(!el)return;const x=el.dataset.dk;
+  const ms=S.days[x]?.meals||[],tot=ms.reduce((a,m)=>a+(+m.kcal||0),0),dt=new Date(x+'T12:00');
+  const nome=x===dkey()?'Hoje':dt.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  openM(`<h2>${esc(nome[0].toUpperCase()+nome.slice(1))}</h2>${ms.length?`<div class="items">${ms.map(m=>`<div><span>${esc(m.name)}<small>${esc(m.tipo||'')} · ${hm(m.t)}</small></span><b>${fmt(m.kcal)} kcal</b></div>`).join('')}</div><div class="total"><span style="font-size:16px">Total</span><span>${fmt(tot)} kcal</span></div>`:'<p class="mute">Nenhuma refeição registrada neste dia.</p>'}<div class="row" style="margin-top:12px"><button type="button" data-close>Fechar</button></div>`);
+});
 $('#meals').addEventListener('click',e=>{
   const b=e.target.closest('[data-del]');if(!b)return;
   const k=dkey(),d=day(k),i=d.meals.findIndex(m=>m.id===b.dataset.del);if(i<0)return;
